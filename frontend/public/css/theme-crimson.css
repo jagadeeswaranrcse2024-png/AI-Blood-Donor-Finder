@@ -1,0 +1,211 @@
+/* ===== DARK MODE THEME ===== */
+/* Dark mode variant for BloodFinder AI - Crimson theme */
+/* Apply by adding class "theme-dark" to <body> element */
+
+body.theme-dark {
+    /* ===== PRIMARY COLORS ===== */
+    --primary: #fca5a5;
+    --primary-dark: #f87171;
+    --primary-light: #7f1d1d;
+    --primary-rgb: 252, 165, 165;
+    --primary-dark-rgb: 248, 113, 113;
+
+    /* ===== SECONDARY COLORS ===== */
+    --secondary: #d97706;
+    --secondary-dark: #b4530c;
+    --secondary-rgb: 217, 119, 6;
+    --secondary-dark-rgb: 180, 83, 12;
+
+    /* ===== NEUTRAL COLORS ===== */
+    --dark: #0f172a;
+    --dark-light: #1e293b;
+    --dark-rgb: 15, 23, 42;
+    --dark-light-rgb: 30, 41, 59;
+    --light: #f8fafc;
+    --gray: #94a3b8;
+    --gray-rgb: 148, 163, 184;
+    --gray-light: #4b5563;
+    --gray-light-rgb: 75, 85, 99;
+
+    /* ===== TEXT COLORS ===== */
+    --text-primary: #f9fafb;
+    --text-secondary: #d1d5db;
+    --text-light: #f9fafb;
+
+    /* ===== BACKGROUND COLORS ===== */
+    --bg-light: #1e293b;
+    --bg-dark: #0f172a;
+
+    /* ===== BORDER COLORS ===== */
+    --border-color: #374151;
+
+    /* ===== SEMANTIC COLORS ===== */
+    --success: #26df98;
+    --success-rgb: 38, 223, 152;
+    --warning: #fb921c;
+    --warning-rgb: 251, 146, 28;
+    --danger: #f87171;
+    --danger-rgb: 248, 113, 113;
+
+    /* ===== SHADOWS (updated to use crimson tint) ===== */
+    --shadow: 0 1px 3px rgba(252, 165, 165, 0.1), 0 1px 2px rgba(252, 165, 165, 0.06);
+    --shadow-md: 0 4px 6px rgba(252, 165, 165, 0.1), 0 1px 3px rgba(252, 165, 165, 0.08);
+    --shadow-lg: 0 10px 15px rgba(252, 165, 165, 0.1), 0 4px 6px rgba(252, 165, 165, 0.1);
+    --shadow-xl: 0 20px 25px rgba(252, 165, 165, 0.15), 0 10px 10px rgba(252, 165, 165, 0.05);
+}
+
+/* ===== DARK MODE SPECIFIC ELEMENT OVERRIDES ===== */
+
+/* Navbar background for dark theme */
+body.theme-dark .navbar {
+    background: rgba(17, 24, 39, 0.95);
+}
+
+/* Hero background circles for dark theme */
+body.theme-dark .hero-bg-circle {
+    background: radial-gradient(circle, rgba(252, 165, 165, 0.15) 0%, transparent 70%);
+}
+
+/* Feature icon background for dark theme */
+body.theme-dark .feature-icon {
+    background: rgba(252, 165, 165, 0.15);
+}
+
+/* Voice status listening state for dark theme */
+body.theme-dark .voice-status.listening {
+    background: rgba(252, 165, 165, 0.15);
+}
+
+/* Form focus shadow for dark theme */
+body.theme-dark .form-input:focus,
+body.theme-dark .form-select:focus,
+body.theme-dark .form-textarea:focus {
+    box-shadow: 0 0 0 3px rgba(252, 165, 165, 0.2);
+}
+
+/* Pulse animation for dark theme */
+body.theme-dark .btn-emergency {
+    animation: pulse-dark 2s infinite;
+}
+
+@keyframes pulse-dark {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.4); }
+    50% { box-shadow: 0 0 0 10px rgba(248, 113, 113, 0); }
+}
+
+/* ===== DARK MODE ELEMENT STYLES ===== */
+
+body.theme-dark {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+}
+
+body.theme-dark .dashboard-sidebar,
+body.theme-dark .dashboard-content,
+body.theme-dark .dashboard-card,
+body.theme-dark .table,
+body.theme-dark .notification-item,
+body.theme-dark .appointment-card,
+body.theme-dark .achievement-badge {
+    background: #1e293b;
+    color: var(--text-light);
+}
+
+body.theme-dark .dashboard-nav a {
+    color: var(--text-light);
+}
+
+body.theme-dark .dashboard-nav a:hover,
+body.theme-dark .dashboard-nav a.active {
+    color: #fff;
+}
+
+body.theme-dark .table th {
+    background: #0f172a;
+}
+
+body.theme-dark .table td {
+    border-bottom-color: #374151;
+}
+
+body.theme-dark .table tr:hover {
+    background: #374151;
+}
+
+body.theme-dark .status-badge {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+body.theme-dark .eligibility-result {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+body.theme-dark input,
+body.theme-dark select,
+body.theme-dark textarea {
+    background: #2d3748;
+    border-color: #374151;
+    color: var(--text-light);
+}
+
+body.theme-dark .badge-icon {
+    background: #374151;
+}
+
+body.theme-dark .chart-bar {
+    background: var(--primary-light);
+}
+
+body.theme-dark .notification-dismiss {
+    color: var(--gray-light);
+}
+
+body.theme-dark .footer {
+    background: #0f172a;
+}
+
+body.theme-dark .footer-links h4,
+body.theme-dark .footer-bottom {
+    color: var(--text-light);
+}
+
+/* ===== THEME TOGGLE BUTTON STYLING ===== */
+.theme-toggle {
+    background: var(--gray-light);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 1.1rem;
+}
+
+.theme-toggle:hover {
+    background: var(--primary);
+    color: #fff;
+    transform: scale(1.05);
+}
+
+/* Theme toggle container */
+.theme-toggle-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.theme-toggle-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .theme-toggle-label {
+        display: block;
+    }
+}

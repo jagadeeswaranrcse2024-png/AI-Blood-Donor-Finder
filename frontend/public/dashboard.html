@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Dashboard - AI Blood Donor Finder</title>
+    <meta name="description" content="Donor dashboard to manage your profile, donation history, and requests.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/theme-crimson.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="nav-logo"><i class="fas fa-heartbeat"></i><span>BloodFinder</span></a>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+                <li class="nav-item"><a href="find-donor.html" class="nav-link">Find Donor</a></li>
+                <li class="nav-item"><a href="blood-request.html" class="nav-link">Blood Request</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                <li class="nav-item"><a href="login.html" class="nav-link">Logout</a></li>
+            </ul>
+            <div class="nav-toggle" id="nav-toggle"><i class="fas fa-bars"></i></div>
+            <div class="theme-toggle-container">
+                <span class="theme-toggle-label">Theme</span>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                    <i class="fas fa-palette"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <section class="dashboard" style="padding-top: 6rem;">
+        <div class="container">
+            <div class="dashboard-container">
+                <div class="dashboard-sidebar">
+                    <div style="text-align: center; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color);">
+                        <img src="https://via.placeholder.com/80" alt="Profile" style="width: 80px; height: 80px; border-radius: 50%; margin-bottom: 0.5rem;">
+                        <h3 style="color: var(--text-primary);">Rajesh Kumar</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Blood Group: <strong style="color: var(--primary);">O+</strong></p>
+                        <div style="margin-top: 0.5rem;">
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: 0.85rem; color: var(--text-secondary);">
+                                <input type="checkbox" id="availability-toggle" checked style="width: auto;">
+                                Available for donation
+                            </label>
+                        </div>
+                    </div>
+                    <div class="dashboard-nav">
+                        <a href="#overview" class="nav-link active"><i class="fas fa-tachometer-alt"></i> Overview</a>
+                        <a href="#profile" class="nav-link"><i class="fas fa-user"></i> My Profile</a>
+                        <a href="#donations" class="nav-link"><i class="fas fa-history"></i> Donation History</a>
+                        <a href="#requests" class="nav-link"><i class="fas fa-hand-holding-medical"></i> My Requests</a>
+                        <a href="#excel-tools" class="nav-link"><i class="fas fa-file-excel"></i> Excel Tools</a>
+                        <a href="#settings" class="nav-link"><i class="fas fa-cog"></i> Settings</a>
+                    </div>
+                </div>
+                <div class="dashboard-content">
+                    <!-- ===== OVERVIEW SECTION ===== -->
+                    <div id="overview" class="dashboard-section active">
+                        <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;">Donor Dashboard</h2>
+
+                        <!-- Stats Cards -->
+                        <div class="dashboard-cards">
+                            <div class="dashboard-card">
+                                <div class="value">12</div>
+                                <div class="label">Total Donations</div>
+                            </div>
+                            <div class="dashboard-card">
+                                <div class="value">24</div>
+                                <div class="label">Lives Saved</div>
+                            </div>
+                            <div class="dashboard-card">
+                                <div class="value">5</div>
+                                <div class="label">Pending Requests</div>
+                            </div>
+                            <div class="dashboard-card">
+                                <div class="value">4.8</div>
+                                <div class="label">Rating</div>
+                            </div>
+                        </div>
+
+                        <!-- Eligibility Calculator -->
+                        <div style="background: var(--gray-light); border-radius: var(--border-radius-lg); padding: 1.5rem; margin-bottom: 2rem;">
+                            <h3 style="color: var(--text-primary); margin-bottom: 1rem;"><i class="fas fa-clipboard-check"></i> Donation Eligibility Calculator</h3>
+                            <form id="eligibility-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem;">
+                                <div>
+                                    <label style="display: block; margin-bottom: 0.25rem; font-size: 0.85rem; color: var(--text-secondary);">Age</label>
+                                    <input type="number" id="donor-age" name="age" placeholder="Your age" style="width: 100%; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 0.9rem;">
+                                </div>
+                                <div>
+                                    <label style="display: block; margin-bottom: 0.25rem; font-size: 0.85rem; color: var(--text-secondary);">Weight (kg)</label>
+                                    <input type="number" id="donor-weight" name="weight" placeholder="Your weight" style="width: 100%; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 0.9rem;">
+                                </div>
+                                <div>
+                                    <label style="display: block; margin-bottom: 0.25rem; font-size: 0.85rem; color: var(--text-secondary);">Last Donation Date</label>
+                                    <input type="date" id="last-donation-date" name="lastDonation" style="width: 100%; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 0.9rem;">
+                                </div>
+                                <div style="display: flex; align-items: flex-end;">
+                                    <button type="submit" class="btn btn-primary" style="width: 100%;">Check Eligibility</button>
+                                </div>
+                            </form>
+                            <div id="eligibility-result" style="margin-top: 1rem;"></div>
+                        </div>
+
+                        <!-- Achievement Badges -->
+                        <h3 style="color: var(--text-primary); margin: 2rem 0 1rem;"><i class="fas fa-trophy"></i> Achievement Badges</h3>
+                        <div id="achievement-badges" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;"></div>
+
+                        <!-- Upcoming Appointments -->
+                        <h3 style="color: var(--text-primary); margin: 2rem 0 1rem;"><i class="fas fa-calendar-alt"></i> Upcoming Appointments</h3>
+                        <div id="upcoming-appointments" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 2rem;"></div>
+
+                        <!-- Notification Center -->
+                        <h3 style="color: var(--text-primary); margin: 2rem 0 1rem;"><i class="fas fa-bell"></i> Notification Center</h3>
+                        <div style="background: var(--gray-light); border-radius: var(--border-radius-lg); padding: 1rem; margin-bottom: 2rem;">
+                            <div id="notification-list" style="max-height: 300px; overflow-y: auto;"></div>
+                        </div>
+
+                        <!-- Recent Donation Requests -->
+                        <h3 style="color: var(--text-primary); margin: 2rem 0 1rem;">Recent Donation Requests</h3>
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Blood Group</th>
+                                        <th>Location</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="color: var(--text-primary);">Jul 20, 2024</td>
+                                        <td style="color: var(--text-primary);"><strong>O+</strong></td>
+                                        <td style="color: var(--text-secondary);">Mumbai, India</td>
+                                        <td><span class="status-badge status-completed">Completed</span></td>
+                                        <td><a href="#" class="btn btn-outline" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;">View Details</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="color: var(--text-primary);">Jul 15, 2024</td>
+                                        <td style="color: var(--text-primary);"><strong>O+</strong></td>
+                                        <td style="color: var(--text-secondary);">Delhi, India</td>
+                                        <td><span class="status-badge status-pending">Pending</span></td>
+                                        <td><a href="#" class="btn btn-outline" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;">Respond</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="color: var(--text-primary);">Jul 10, 2024</td>
+                                        <td style="color: var(--text-primary);"><strong>O+</strong></td>
+                                        <td style="color: var(--text-secondary);">Bangalore, India</td>
+                                        <td><span class="status-badge status-completed">Completed</span></td>
+                                        <td><a href="#" class="btn btn-outline" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;">View Details</a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+
+                    <!-- ===== EXCEL EXPORT / IMPORT SECTION ===== -->
+                    <div id="excel-tools" class="dashboard-section">
+                        <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;"><i class="fas fa-file-excel"></i> Excel Export & Import</h2>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                            <div style="background: var(--gray-light); border-radius: var(--border-radius-lg); padding: 1.5rem;">
+                                <h3 style="color: var(--text-primary); margin-bottom: 0.75rem;"><i class="fas fa-download"></i> Export Donors</h3>
+                                <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1rem;">Download all donor records as an Excel file.</p>
+                                <button class="btn btn-primary" style="width: 100%;" onclick="exportService.exportDonors()">
+                                    <i class="fas fa-file-export"></i> Export to Excel
+                                </button>
+                            </div>
+                            <div style="background: var(--gray-light); border-radius: var(--border-radius-lg); padding: 1.5rem;">
+                                <h3 style="color: var(--text-primary); margin-bottom: 0.75rem;"><i class="fas fa-history"></i> Export Search History</h3>
+                                <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1rem;">Download search history as an Excel file.</p>
+                                <button class="btn btn-primary" style="width: 100%;" onclick="exportService.exportSearchHistory()">
+                                    <i class="fas fa-file-export"></i> Export Search History
+                                </button>
+                            </div>
+                            <div style="background: var(--gray-light); border-radius: var(--border-radius-lg); padding: 1.5rem;">
+                                <h3 style="color: var(--text-primary); margin-bottom: 0.75rem;"><i class="fas fa-upload"></i> Import Donors</h3>
+                                <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1rem;">Upload an Excel file to bulk-import donor records.</p>
+                                <input type="file" id="import-excel-file" accept=".xlsx,.xls,.csv" style="display: none;">
+                                <button class="btn btn-primary" style="width: 100%; margin-bottom: 0.5rem;" onclick="document.getElementById('import-excel-file').click()">
+                                    <i class="fas fa-file-import"></i> Choose File
+                                </button>
+                                <button class="btn btn-outline" style="width: 100%; margin-bottom: 0.5rem;" onclick="exportService.downloadSampleTemplate()">
+                                    <i class="fas fa-download"></i> Download Template
+                                </button>
+                                <button class="btn btn-secondary" style="width: 100%;" onclick="handleImportSubmit()">
+                                    <i class="fas fa-upload"></i> Upload & Import
+                                </button>
+                                <div id="import-status" style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-secondary);">&nbsp;</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ===== MY PROFILE SECTION ===== -->
+                    <div id="profile" class="dashboard-section">
+                        <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;"><i class="fas fa-user"></i> My Profile</h2>
+                        <form id="profile-form">
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                                <!-- Personal Info -->
+                                <div>
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--text-primary);">First Name</label>
+                                    <input type="text" name="firstName" value="Rajesh" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 0.9rem;">
+                                </div>
+                                <div>
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--text-primary);">Last Name</label>
+                                    <input type="text" name="lastName" value="Kumar" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 0.9rem;">
+                                </div>
+                                <div>
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--text-primary);">Email Address</label>
+                                    <input type="email" name="email" value="rajesh.kumar@example.com" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 0.9rem;">
+                                </div>
+                                <div>
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--text-primary);">Phone Number</label>
+                                    <input type="tel" name="phone" value="+91 98765 43210" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 0.9rem;">
+                                </div>
+                                <div>
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--text-primary);">Blood Group</label>
+                                    <select name="bloodGroup" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 0.9rem;">
+                                        <option>O+</option>
+                                        <option>O-</option>
+                                        <option>A+</option>
+                                        <option>A-</option>
+                                        <option>B+</option>
+                                        <option>B-</option>
+                                        <option>AB+</option>
+                                        <option>AB-</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--text-primary);">Date of Birth</label>
+                                    <input type="date" name="dateOfBirth" value="1990-05-15" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 0.9rem;">
+                                </div>
+                                <div>
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--text-primary);">City</label>
+                                    <input type="text" name="city" value="Mumbai" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 0.9rem;">
+                                </div>
+                                <div>
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--text-primary);">State</label>
+                                    <input type="text" name="state" value="Maharashtra" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 0.9rem;">
+                                </div>
+                                <div>
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--text-primary);">Pincode</label>
+                                    <input type="text" name="pincode" value="400001" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 0.9rem;">
+                                </div>
+                                <div>
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--text-primary);">Verification Status</label>
+                                    <div style="padding: 0.75rem; background: var(--gray-light); border-radius: var(--border-radius); font-size: 0.9rem;">
+                                        <span class="status-badge status-active">Verified</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="margin-top: 2rem;">
+                                <button type="submit" class="btn btn-primary">Save Profile</button>
+                                <button type="reset" class="btn btn-outline" style="margin-left: 1rem;">Reset</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- ===== DONATION HISTORY SECTION ===== -->
+                    <div id="donations" class="dashboard-section">
+                        <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;"><i class="fas fa-history"></i> Donation History</h2>
+
+                        <!-- Stats Summary -->
+                        <div class="dashboard-cards">
+                            <div class="dashboard-card">
+                                <div class="value">12</div>
+                                <div class="label">Total Donations</div>
+                            </div>
+                            <div class="dashboard-card">
+                                <div class="value">24</div>
+                                <div class="label">Lives Saved</div>
+                            </div>
+                            <div class="dashboard-card">
+                                <div class="value">4.8</div>
+                                <div class="label">Avg. Rating</div>
+                            </div>
+                            <div class="dashboard-card">
+                                <div class="value">56</div>
+                                <div class="label">Days Since Last</div>
+                            </div>
+                        </div>
+
+                        <!-- Donation Chart -->
+                        <h3 style="color: var(--text-primary); margin: 2rem 0 1rem;">Donations Over Time</h3>
+                        <div id="donation-chart" style="background: var(--gray-light); border-radius: var(--border-radius-lg); padding: 1.5rem; margin-bottom: 2rem;"></div>
+
+                        <!-- Donation History Table -->
+                        <h3 style="color: var(--text-primary); margin: 2rem 0 1rem;">Full Donation History</h3>
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Blood Group</th>
+                                        <th>Hospital</th>
+                                        <th>Units</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="color: var(--text-primary);">Jul 20, 2024</td>
+                                        <td style="color: var(--text-primary);"><strong>O+</strong></td>
+                                        <td style="color: var(--text-secondary);">City Hospital, Mumbai</td>
+                                        <td>1</td>
+                                        <td><span class="status-badge status-completed">Completed</span></td>
+                                        <td><a href="#" class="btn btn-outline" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;">View Details</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="color: var(--text-primary);">Jun 15, 2024</td>
+                                        <td style="color: var(--text-primary);"><strong>O+</strong></td>
+                                        <td style="color: var(--text-secondary);">Apollo Hospital, Delhi</td>
+                                        <td>1</td>
+                                        <td><span class="status-badge status-completed">Completed</span></td>
+                                        <td><a href="#" class="btn btn-outline" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;">View Details</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="color: var(--text-primary);">May 10, 2024</td>
+                                        <td style="color: var(--text-primary);"><strong>O+</strong></td>
+                                        <td style="color: var(--text-secondary);">Max Hospital, Bangalore</td>
+                                        <td>1</td>
+                                        <td><span class="status-badge status-completed">Completed</span></td>
+                                        <td><a href="#" class="btn btn-outline" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;">View Details</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="color: var(--text-primary);">Apr 05, 2024</td>
+                                        <td style="color: var(--text-primary);"><strong>O+</strong></td>
+                                        <td style="color: var(--text-secondary);">Medanta Hospital, Mumbai</td>
+                                        <td>1</td>
+                                        <td><span class="status-badge status-completed">Completed</span></td>
+                                        <td><a href="#" class="btn btn-outline" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;">View Details</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="color: var(--text-primary);">Mar 01, 2024</td>
+                                        <td style="color: var(--text-primary);"><strong>O+</strong></td>
+                                        <td style="color: var(--text-secondary);">Fortis Hospital, Delhi</td>
+                                        <td>1</td>
+                                        <td><span class="status-badge status-completed">Completed</span></td>
+                                        <td><a href="#" class="btn btn-outline" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;">View Details</a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- ===== MY REQUESTS SECTION ===== -->
+                    <div id="requests" class="dashboard-section">
+                        <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;"><i class="fas fa-hand-holding-medical"></i> My Requests</h2>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <p style="color: var(--text-secondary);">Manage your blood requests and track their status.</p>
+                            <a href="blood-request.html" class="btn btn-primary">New Request</a>
+                        </div>
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Request ID</th>
+                                        <th>Date</th>
+                                        <th>Blood Group</th>
+                                        <th>Urgency</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="color: var(--text-primary); font-weight: 600;">BR-2024-001</td>
+                                        <td style="color: var(--text-primary);">Jul 20, 2024</td>
+                                        <td style="color: var(--text-primary);"><strong>O+</strong></td>
+                                        <td><span class="status-badge status-active">Urgent</span></td>
+                                        <td><span class="status-badge status-completed">Fulfilled</span></td>
+                                        <td><a href="#" class="btn btn-outline" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;">View Details</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="color: var(--text-primary); font-weight: 600;">BR-2024-002</td>
+                                        <td style="color: var(--text-primary);">Jul 15, 2024</td>
+                                        <td style="color: var(--text-primary);"><strong>O+</strong></td>
+                                        <td><span class="status-badge status-pending">Medium</span></td>
+                                        <td><span class="status-badge status-pending">In Progress</span></td>
+                                        <td><a href="#" class="btn btn-outline" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;">View Details</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="color: var(--text-primary); font-weight: 600;">BR-2024-003</td>
+                                        <td style="color: var(--text-primary);">Jul 10, 2024</td>
+                                        <td style="color: var(--text-primary);"><strong>O+</strong></td>
+                                        <td><span class="status-badge status-active">Urgent</span></td>
+                                        <td><span class="status-badge status-completed">Fulfilled</span></td>
+                                        <td><a href="#" class="btn btn-outline" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;">View Details</a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- ===== SETTINGS SECTION ===== -->
+                    <div id="settings" class="dashboard-section">
+                        <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;"><i class="fas fa-cog"></i> Settings</h2>
+                        <form id="settings-form">
+                            <!-- Account Settings -->
+                            <div style="margin-bottom: 2rem;">
+                                <h3 style="color: var(--text-primary); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-color);">Account Settings</h3>
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                                    <div>
+                                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--text-primary);">Current Password</label>
+                                        <input type="password" name="currentPassword" placeholder="Enter current password" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 0.9rem;">
+                                    </div>
+                                    <div>
+                                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--text-primary);">New Password</label>
+                                        <input type="password" name="newPassword" placeholder="Enter new password" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 0.9rem;">
+                                    </div>
+                                    <div>
+                                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--text-primary);">Confirm Password</label>
+                                        <input type="password" name="confirmPassword" placeholder="Confirm new password" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 0.9rem;">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Notification Preferences -->
+                            <div style="margin-bottom: 2rem;">
+                                <h3 style="color: var(--text-primary); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-color);">Notification Preferences</h3>
+                                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                                    <label style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                                        <span style="color: var(--text-primary);">Email Notifications</span>
+                                        <input type="checkbox" name="emailNotifications" checked style="width: auto;">
+                                    </label>
+                                    <label style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                                        <span style="color: var(--text-primary);">SMS Notifications</span>
+                                        <input type="checkbox" name="smsNotifications" checked style="width: auto;">
+                                    </label>
+                                    <label style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                                        <span style="color: var(--text-primary);">Push Notifications</span>
+                                        <input type="checkbox" name="pushNotifications" style="width: auto;">
+                                    </label>
+                                    <label style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                                        <span style="color: var(--text-primary);">Emergency Alerts Only</span>
+                                        <input type="checkbox" name="emergencyOnly" style="width: auto;">
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Appearance -->
+                            <div style="margin-bottom: 2rem;">
+                                <h3 style="color: var(--text-primary); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-color);">Appearance</h3>
+                                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                                    <label style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                                        <span style="color: var(--text-primary);">Dark Mode</span>
+                                        <input type="checkbox" id="dark-mode-toggle" style="width: auto;">
+                                    </label>
+                                    <label style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                                        <span style="color: var(--text-primary);">Language</span>
+                                        <select name="language" style="padding: 0.5rem; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 0.9rem;">
+                                            <option>English</option>
+                                            <option>Hindi</option>
+                                            <option>Malayalam</option>
+                                            <option>Tamil</option>
+                                            <option>Telugu</option>
+                                        </select>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Danger Zone -->
+                            <div style="margin-bottom: 2rem; padding: 1.5rem; background: rgba(229, 62, 62, 0.05); border: 1px solid rgba(229, 62, 62, 0.2); border-radius: var(--border-radius-lg);">
+                                <h3 style="color: var(--danger); margin-bottom: 1rem;"><i class="fas fa-exclamation-triangle"></i> Danger Zone</h3>
+                                <p style="color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.9rem;">Actions in this section are irreversible. Please proceed with caution.</p>
+                                <button type="button" class="btn btn-danger" onclick="if(confirm('Are you sure you want to delete your account? This action cannot be undone.')) showNotification('Account deletion requested', 'info');">Delete Account</button>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">Save Settings</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo"><i class="fas fa-heartbeat"></i><span>BloodFinder</span></a>
+                    <p>AI-powered blood donor finder saving lives through technology and community.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="find-donor.html">Find Donor</a></li><li><a href="blood-request.html">Blood Request</a></li><li><a href="register.html">Register</a></li></ul></div>
+                <div class="footer-links"><h4>Resources</h4><ul><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Donation Guidelines</a></li></ul></div>
+                <div class="footer-links"><h4>Contact Info</h4><ul><li><i class="fas fa-map-marker-alt"></i> Mumbai, India</li><li><i class="fas fa-phone"></i> +91 1800-BLOOD-01</li><li><i class="fas fa-envelope"></i> info@bloodfinder.ai</li><li><i class="fas fa-clock"></i> 24/7 Emergency Support</li></ul></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2024 BloodFinder AI. All rights reserved. | Made with <i class="fas fa-heart"></i> for humanity</p></div>
+        </div>
+    </footer>
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+    <script src="js/main.js"></script>
+    <script src="js/services/donorService.js"></script>
+    <script src="js/services/exportService.js"></script>
+    <script src="js/pages/dashboard.js"></script>
+</body>
+</html>

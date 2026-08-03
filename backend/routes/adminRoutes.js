@@ -1,0 +1,17 @@
+const express = require('express');  
+const router = express.Router();  
+const adminController = require('../controllers/adminController');  
+const { protect, authorize } = require('../middleware/auth');  
+router.use(protect, authorize('admin'));  
+router.get('/stats', adminController.getSystemStats);  
+router.get('/users', adminController.getUsers);  
+router.get('/users/:id', adminController.getUser);  
+router.put('/users/:id', adminController.updateUser);  
+router.delete('/users/:id', adminController.deleteUser);  
+router.get('/requests', adminController.getAllRequests);  
+router.get('/hospitals', adminController.getAllHospitals);  
+router.put('/hospitals/:id/verify', adminController.verifyHospital);  
+router.get('/feedback', adminController.getFeedback);  
+router.put('/feedback/:id/resolve', adminController.resolveFeedback);  
+router.get('/logs', adminController.getSystemLogs);  
+module.exports = router;  
